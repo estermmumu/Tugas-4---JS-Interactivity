@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Map - WebGIS Manokwari</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        body {
+            background-color: #e6f2ff;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .judul {
+            text-align: center;
+            background-color: #e7d0b1;
+            color: white;
+            padding: 10px 0;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .navbar {
+            background-color: #1a3a5c;
+            padding: 12px 0;
+            text-align: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            background-color: #2a5a8c;
+            padding: 8px 18px;
+            border-radius: 6px;
+            margin: 0 5px;
+            display: inline-block;
+        }
+
+        .navbar a:hover {
+            background-color: #faf8f5;
+            color: #1a3a5c;
+        }
+
+        .navbar a.aktif {
+            background-color: #ff9900;
+            color: #1a3a5c;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 25px auto;
+            background-color: white;
+            padding: 25px 30px;
+            border-radius: 12px;
+            border: 3px solid #1a3a5c;
+        }
+
+        h1 {
+            color: #1a3a5c;
+            text-align: center;
+            border-bottom: 4px solid #ff9900;
+            padding-bottom: 10px;
+        }
+
+        #map {
+            height: 400px;
+            width: 100%;
+            border: 2px solid #1a3a5c;
+            border-radius: 8px;
+        }
+
+        .btn {
+            background-color: #1a3a5c;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            margin: 4px;
+        }
+
+        .btn:hover {
+            background-color: #ff9900;
+            color: #1a3a5c;
+        }
+
+        .btn-hijau {
+            background-color: #27ae60;
+        }
+
+        .btn-hijau:hover {
+            background-color: #1e8449;
+            color: white;
+        }
+
+        .card-data {
+            background-color: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin: 6px 0;
+            border: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .card-data:hover {
+            background-color: #ffd699;
+        }
+
+        .info-box {
+            background-color: #f0f7ff;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 5px solid #e6e3de;
+        }
+
+        footer {
+            text-align: center;
+            background-color: #1a3a5c;
+            color: white;
+            padding: 12px 0;
+            margin-top: 10px;
+        }
+
+        footer a {
+            color: #faf6f0;
+            text-decoration: none;
+        }
+
+</style>
+</head>
+<body>
+
+    <div class="judul">WebGIS Manokwari</div>
+
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="map.html" class="aktif">Map</a>
+    </div>
+
+    <div class="container">
+
+        <h1>Peta Interaktif Manokwari</h1>
+
+        <div id="map"></div>
+
+        <br>
+
+        <div style="text-align:center;">
+            <button class="btn" onclick="tampilMarker()">Tampilkan Marker</button>
+            <button class="btn btn-hijau" onclick="ambilData()">Ambil Data</button>
+            <button class="btn" onclick="hapusSemua()">Hapus</button>
+        </div>
+
+        <hr>
+
+        <h2>Data dari API</h2>
+
+        <div class="info-box">
+            <p><b>Status :</b> <span id="status">Belum ambil data</span></p>
+            <p><b>Jumlah :</b> <span id="jumlah">0</span></p>
+        </div>
+
+        <div id="containerData">
+            <p style="color:#999; text-align:center;">Klik "Ambil Data" untuk menampilkan</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Ester Marlina Mumu - MAPID Academy</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        // Buat peta
+        var map = L.map('map').setView([-0.9, 134.1], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: 'OpenStreetMap'
+        }).addTo(map);
+
+        var layerMarker = L.layerGroup().addTo(map);
+
+        // Data dummy
+        var dataLokasi = [
+            { id: 1, nama: 'TPS Amban', lat: -0.88, lng: 134.08, kategori: 'Sampah' },
+            { id: 2, nama: 'TPS Sanggeng', lat: -0.89, lng: 134.14, kategori: 'Sampah' },
+            { id: 3, nama: 'TPS Wosi', lat: -0.86, lng: 134.10, kategori: 'Sampah' },
+            { id: 4, nama: 'Pasar Sanggeng', lat: -0.88, lng: 134.13, kategori: 'Pasar' },
+            { id: 5, nama: 'Pasar Amban', lat: -0.87, lng: 134.07, kategori: 'Pasar' }
+        ];
+
+        function tampilMarker() {
+            layerMarker.clearLayers();
+
+            for (var i = 0; i < dataLokasi.length; i++) {
+                var item = dataLokasi[i];
+                var warna = '#3498db';
+                if (item.kategori === 'Sampah') warna = '#e74c3c';
+                if (item.kategori === 'Pasar') warna = '#9b59b6';
+
+                L.circleMarker([item.lat, item.lng], {
+                    radius: 10,
+                    color: warna,
+                    fillColor: warna,
+                    fillOpacity: 0.8
+                }).bindPopup('<b>' + item.nama + '</b><br>' + item.kategori)
+                  .addTo(layerMarker);
+            }
+
+            document.getElementById('status').innerHTML = 'Marker tampil';
+            document.getElementById('status').style.color = '#27ae60';
+        }
+
+        function ambilData() {
+            document.getElementById('status').innerHTML = 'Loading...';
+            document.getElementById('status').style.color = '#f39c12';
+
+            setTimeout(function() {
+                var container = document.getElementById('containerData');
+                container.innerHTML = '';
+
+                for (var i = 0; i < dataLokasi.length; i++) {
+                    var item = dataLokasi[i];
+                    var div = document.createElement('div');
+                    div.className = 'card-data';
+                    div.innerHTML = '<span><b>' + item.nama + '</b> (' + item.kategori + ')</span><span>' + item.lat + ', ' + item.lng + '</span>';
+                    container.appendChild(div);
+                }
+
+                document.getElementById('status').innerHTML = 'Data berhasil diambil';
+                document.getElementById('status').style.color = '#27ae60';
+                document.getElementById('jumlah').innerHTML = dataLokasi.length;
+
+                tampilMarker();
+
+            }, 800);
+        }
+
+        function hapusSemua() {
+            layerMarker.clearLayers();
+            document.getElementById('status').innerHTML = 'Data dihapus';
+            document.getElementById('status').style.color = '#e74c3c';
+            document.getElementById('jumlah').innerHTML = '0';
+            document.getElementById('containerData').innerHTML = '<p style="color:#999; text-align:center;">Data dihapus. Klik "Ambil Data" lagi.</p>';
+        }
+
+        // ===== API GEO MAPID (Contoh) =====
+        // Ganti dengan URL API Anda:
+        // https://geoserver.mapid.io/layers_new/get_layer?api_key=xxxx&layer_id=xxxx&project_id=xxxx
+
+        /*
+        function ambilDataMAPID() {
+            var url = 'https://geoserver.mapid.io/layers_new/get_layer?api_key=API_KEY&layer_id=ID_LAYER&project_id=ID_PROYEK';
+            fetch(url)
+                .then(function(res) { return res.json(); })
+                .then(function(data) {
+                    console.log(data);
+                    // proses data di sini
+                })
+                .catch(function(err) {
+                    console.log('Error:', err);
+                });
+        }
+        */
+    </script>
+
+</body>
+</html>

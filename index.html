@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - WebGIS Manokwari</title>
+
+    <style>
+        body {
+            background-color: #e6f2ff;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .judul {
+            text-align: center;
+            background-color: #e6d4bc;
+            color: white;
+            padding: 10px 0;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .navbar {
+            background-color: #1a3a5c;
+            padding: 12px 0;
+            text-align: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            background-color: #2a5a8c;
+            padding: 8px 18px;
+            border-radius: 6px;
+            margin: 0 5px;
+            display: inline-block;
+        }
+
+        .navbar a:hover {
+            background-color: #ece8e1;
+            color: #1a3a5c;
+        }
+
+        .navbar a.aktif {
+            background-color: #eeece9;
+            color: #1a3a5c;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 25px auto;
+            background-color: white;
+            padding: 25px 30px;
+            border-radius: 12px;
+            border: 3px solid #1a3a5c;
+        }
+
+        h1 {
+            color: #1a3a5c;
+            text-align: center;
+            border-bottom: 4px solid #d4cfc6;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #1a3a5c;
+            background-color: #ffd699;
+            padding: 4 px 11px;
+            border-radius: 6px;
+            border-left: 5px solid #faf9f8;
+        }
+
+        .kotak-demo {
+            background-color: #f0f7ff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border: 2px dashed #1a3a5c;
+            text-align: center;
+        }
+
+        .warna-box {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            background-color: #ecf0f1;
+            border: 2px solid #bdc3c7;
+        }
+
+        .btn {
+            background-color: #1a3a5c;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            margin: 4px;
+        }
+
+        .btn:hover {
+            background-color: #ff9900;
+            color: #1a3a5c;
+        }
+
+        .btn-hijau {
+            background-color: #27ae60;
+        }
+        .btn-merah {
+            background-color: #e74c3c;
+        }
+        .btn-ungu {
+            background-color: #9b59b6;
+        }
+
+        .btn-hijau:hover {
+            background-color: #1e8449;
+            color: white;
+        }
+        .btn-merah:hover {
+            background-color: #c0392b;
+            color: white;
+        }
+        .btn-ungu:hover {
+            background-color: #7d3c98;
+            color: white;
+        }
+
+        .hilang {
+            display: none;
+        }
+
+        input {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            width: 60%;
+        }
+
+        footer {
+            text-align: center;
+            background-color: #1a3a5c;
+            color: white;
+            padding: 15px 0;
+            margin-top: 20px;
+        }
+
+        footer a {
+            color: #f7f4f1;
+            text-decoration: none;
+        }
+
+        hr {
+            border: 2px dashed #ff9900;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="judul">WebGIS Manokwari</div>
+
+    <div class="navbar">
+        <a href="index.html" class="aktif">Home</a>
+        <a href="about.html">About</a>
+        <a href="map.html">Map</a>
+    </div>
+
+    <div class="container">
+
+        <h1>Analisis Sebaran TPS di Manokwari</h1>
+
+        <p><b>Tujuan:</b> membantu pemerintah dan peneliti dalam pengelolaan sampah.</p>
+        <p>WebGIS ini memetakan Tempat Penampungan Sampah (TPS) di wilayah Manokwari.</p>
+
+        <hr>
+
+        <!-- Demo 1: Ubah Warna -->
+        <h2>Ubah Warna Kotak</h2>
+
+        <div class="kotak-demo">
+            <div id="kotakWarna" class="warna-box">
+                <p><b>Klik tombol di bawah untuk ubah warna</b></p>
+            </div>
+
+            <button class="btn btn-hijau" onclick="warnaHijau()">Hijau</button>
+            <button class="btn btn-merah" onclick="warnaMerah()">Merah</button>
+            <button class="btn btn-ungu" onclick="warnaUngu()">Ungu</button>
+            <button class="btn" onclick="warnaReset()">Reset</button>
+        </div>
+
+        <hr>
+
+        <!-- Demo 2: Muncul Hilang -->
+        <h2>Muncul & Hilang</h2>
+
+        <div class="kotak-demo">
+            <div id="kotakMuncul" class="warna-box" style="background-color:#ffd699;">
+                <p><b>Halo! Saya bisa muncul dan hilang</b></p>
+            </div>
+
+            <button class="btn" onclick="muncul()">Muncul</button>
+            <button class="btn btn-merah" onclick="hilang()">Hilang</button>
+            <button class="btn" onclick="toggle()">Toggle</button>
+        </div>
+
+        <hr>
+
+        <!-- Demo 3: Tambah Data -->
+        <h2>Tambah Data Lokasi</h2>
+
+        <div class="kotak-demo">
+            <ul id="daftarLokasi" style="text-align:left; padding-left:25px;">
+                <li>TPS Amban</li>
+                <li>TPS Sanggeng</li>
+                <li>TPS Wosi</li>
+            </ul>
+
+            <input type="text" id="inputLokasi" placeholder="Nama lokasi baru...">
+            <button class="btn" onclick="tambah()">Tambah</button>
+            <button class="btn btn-merah" onclick="resetData()">Reset</button>
+        </div>
+
+        <hr>
+  
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Ester Marlina Mumu - MAPID Academy</p>
+    </footer>
+
+    <script>
+        // ===== WARNA =====
+        function warnaHijau() {
+            document.getElementById('kotakWarna').style.backgroundColor = '#27ae60';
+            document.getElementById('kotakWarna').style.color = 'white';
+        }
+
+        function warnaMerah() {
+            document.getElementById('kotakWarna').style.backgroundColor = '#e74c3c';
+            document.getElementById('kotakWarna').style.color = 'white';
+        }
+
+        function warnaUngu() {
+            document.getElementById('kotakWarna').style.backgroundColor = '#9b59b6';
+            document.getElementById('kotakWarna').style.color = 'white';
+        }
+
+        function warnaReset() {
+            document.getElementById('kotakWarna').style.backgroundColor = '#ecf0f1';
+            document.getElementById('kotakWarna').style.color = 'black';
+        }
+
+        // ===== MUNCUL HILANG =====
+        function muncul() {
+            document.getElementById('kotakMuncul').style.display = 'block';
+        }
+
+        function hilang() {
+            document.getElementById('kotakMuncul').style.display = 'none';
+        }
+
+        function toggle() {
+            var kotak = document.getElementById('kotakMuncul');
+            if (kotak.style.display === 'none') {
+                kotak.style.display = 'block';
+            } else {
+                kotak.style.display = 'none';
+            }
+        }
+
+        // ===== TAMBAH DATA =====
+        function tambah() {
+            var input = document.getElementById('inputLokasi');
+            var nama = input.value.trim();
+
+            if (nama === '') {
+                alert('Masukkan nama lokasi!');
+                return;
+            }
+
+            var list = document.getElementById('daftarLokasi');
+            var item = document.createElement('li');
+            item.innerHTML = nama;
+            list.appendChild(item);
+
+            input.value = '';
+        }
+
+        function resetData() {
+            var list = document.getElementById('daftarLokasi');
+            list.innerHTML = '';
+            var dataAwal = ['TPS Amban', 'TPS Sanggeng', 'TPS Wosi'];
+            for (var i = 0; i < dataAwal.length; i++) {
+                var item = document.createElement('li');
+                item.innerHTML = dataAwal[i];
+                list.appendChild(item);
+            }
+        }
+    </script>
+
+</body>
+</html>
